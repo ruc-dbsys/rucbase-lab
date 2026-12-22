@@ -67,7 +67,7 @@ class DiskManager {
 
     提示：调用`open()`函数，使用`O_CREAT`模式。注意不能重复创建相同文件。
 
-- `void open_file(const std::string &path);`
+- `int open_file(const std::string &path);`
 
     用于打开指定路径文件。
 
@@ -238,13 +238,13 @@ class BufferPoolManager {
 
 ### 任务2.1 记录操作
 
-本任务要求补全`RMFileHandle`类，其负责对文件中的记录
+本任务要求补全`RmFileHandle`类，其负责对文件中的记录
 
 进行操作。
 
-每个`RMFileHandle`对应一个记录文件，当`RMManager`执行打开文件操作时，便会创建一个指向`RMFileHandle`的指针。
+每个`RmFileHandle`对应一个记录文件，当`RmManager`执行打开文件操作时，便会创建一个指向`RmFileHandle`的指针。
 
-`RMFileHandle`类的接口如下：
+`RmFileHandle`类的接口如下：
 
 ```cpp
 class RmFileHandle {

@@ -86,7 +86,7 @@ void Portal::run(std::unique_ptr<PortalStmt> portal, QlManager* ql, txn_id_t* tx
             ql->run_dml(std::move(portal->root));
             return;
         case PortalType::Ddl:
-            ql->run_mutli_query(*portal->plan, context);
+            ql->run_multi_query(*portal->plan, context);
             return;
         case PortalType::Utility:
             ql->run_cmd_utility(*portal->plan, txn_id, context);

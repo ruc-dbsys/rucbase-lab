@@ -29,7 +29,10 @@ public:
           planner_(planner) {}
 
     // PortalStmt 保留计划所有权；执行管理器只在调用期间借用计划。
-    void run_mutli_query(const Plan& plan, Context* context) const;
+    void run_multi_query(const Plan& plan, Context* context) const;
+
+    /** @brief 兼容旧拼写；新代码应使用 run_multi_query()。 */
+    void run_mutli_query(const Plan& plan, Context* context) const { run_multi_query(plan, context); }
     void run_cmd_utility(const Plan& plan, txn_id_t* txn_id, Context* context);
     static void select_from(std::unique_ptr<AbstractExecutor> executor_tree_root,
                             const std::vector<TabCol>& sel_cols,

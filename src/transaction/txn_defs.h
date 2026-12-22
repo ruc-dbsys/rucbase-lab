@@ -121,7 +121,12 @@ struct std::hash<LockDataId> {
 };
 
 /* 事务回滚原因 */
-enum class AbortReason { LOCK_ON_SHIRINKING = 0, UPGRADE_CONFLICT, DEADLOCK_PREVENTION };
+enum class AbortReason {
+    LOCK_ON_SHRINKING = 0,
+    UPGRADE_CONFLICT,
+    DEADLOCK_PREVENTION,
+    LOCK_ON_SHIRINKING = LOCK_ON_SHRINKING  ///< 兼容已有实验代码中的旧拼写。
+};
 
 /* 事务回滚异常，在rmdb.cpp中进行处理 */
 class TransactionAbortException : public std::exception {
@@ -137,7 +142,7 @@ public:
     [[nodiscard]] AbortReason abort_reason() const noexcept { return abort_reason_; }
     [[nodiscard]] std::string info() const {
         switch (abort_reason_) {
-            case AbortReason::LOCK_ON_SHIRINKING: {
+            case AbortReason::LOCK_ON_SHRINKING: {
                 return "Transaction " + std::to_string(txn_id_) +
                        " aborted because it cannot request locks on SHRINKING phase\n";
             } break;

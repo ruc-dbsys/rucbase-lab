@@ -375,7 +375,7 @@ bool BPlusTree::delete_entry(const char* key, const Rid& rid, Transaction* trans
 bool BPlusTree::coalesce_or_redistribute(IndexNode& node, Transaction* transaction, bool* root_is_latched) {
     // Todo:
     // 1. 判断node结点是否为根节点
-    //    1.1 如果是根节点，需要调用AdjustRoot() 函数来进行处理，返回根节点是否需要被删除
+    //    1.1 如果是根节点，需要调用adjust_root() 函数来进行处理，返回根节点是否需要被删除
     //    1.2 如果不是根节点，并且不需要执行合并或重分配操作，则直接返回false，否则执行2
     // 2. 获取node结点的父亲结点
     // 3. 寻找node结点的兄弟结点（优先选取前驱结点）
@@ -407,7 +407,7 @@ bool BPlusTree::adjust_root(IndexNode& old_root_node) {
  * & value pair into end of input "node", otherwise move sibling page's last key & value pair into head of input "node".
  *
  * @param neighbor_node sibling page of input "node"
- * @param node input from method coalesceOrRedistribute()
+ * @param node input from method coalesce_or_redistribute()
  * @param parent the parent of "node" and "neighbor_node"
  * @param index node在parent中的rid_idx
  * @note node是之前刚被删除过一个key的结点
@@ -419,7 +419,7 @@ void BPlusTree::redistribute(IndexNode& neighbor_node, IndexNode& node, IndexNod
     // Todo:
     // 1. 通过index判断neighbor_node是否为node的前驱结点
     // 2. 从neighbor_node中移动一个键值对到node结点中
-    // 3. 更新父节点中的相关信息，并且修改移动键值对对应孩字结点的父结点信息（update_child_parent函数）
+    // 3. 更新父节点中的相关信息，并且修改移动键值对对应孩子结点的父结点信息（update_child_parent函数）
     // 注意：neighbor_node的位置不同，需要移动的键值对不同，需要分类讨论
 }
 
@@ -431,12 +431,12 @@ void BPlusTree::redistribute(IndexNode& neighbor_node, IndexNode& node, IndexNod
  * recursively if necessary.
  *
  * @param neighbor_node sibling page of input "node" (neighbor_node是node的前结点)
- * @param node input from method coalesceOrRedistribute() (node结点是需要被删除的)
+ * @param node input from method coalesce_or_redistribute() (node结点是需要被删除的)
  * @param parent parent page of input "node"
  * @param index node在parent中的rid_idx
  * @param transaction 当前事务；不需要并发控制时可为 nullptr。
  * @param root_is_latched 传出根结点的加锁状态。
- * @return true means parent node should be deleted, false means no deletion happend
+ * @return true means parent node should be deleted, false means no deletion happened
  * @note Assume that *neighbor_node is the left sibling of *node (neighbor -> node)
  */
 bool BPlusTree::coalesce(IndexNode& neighbor_node,

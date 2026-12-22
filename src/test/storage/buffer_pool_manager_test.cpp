@@ -239,7 +239,7 @@ TEST_F(BufferPoolManagerTest, MultipleFilesTest) {
     /** Test flush_all_pages(), fetch_page(), unpin_page() */
     // Flush and test disk
     for (auto& [fd, _] : fd2name) {
-        buffer_pool_manager->flush_all_pages(fd);  // wirte all pages in fd file into disk
+        buffer_pool_manager->flush_all_pages(fd);  // write all pages in fd file into disk
         for (int page_no = 0; page_no < MAX_PAGES; page_no++) {
             // check disk: disk data == mock data
             disk_manager_->read_page(fd, page_no, buf, PAGE_SIZE);  // read page from disk (disk -> buf)
@@ -396,7 +396,7 @@ TEST_F(BufferPoolManagerTest, ConcurrencyTest) {
                     }
                     EXPECT_NE(nullptr, page);
                     strcpy(page->get_data(), std::to_string(temp_page_id.page_no).c_str());
-                    // FLush page instead of unpining with true
+                    // Flush page instead of unpinning with true
                     EXPECT_EQ(true, bpm->flush_page(temp_page_id));
                     EXPECT_EQ(true, bpm->unpin_page(temp_page_id, false));
 
