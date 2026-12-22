@@ -52,7 +52,7 @@ constexpr char help_info[] =
     "  {* | column [, column ...]}\n";
 
 // 主要负责执行DDL语句
-void QlManager::run_mutli_query(const Plan& plan, Context* context) const {
+void QlManager::run_multi_query(const Plan& plan, Context* context) const {
     if (const auto* ddl_plan = dynamic_cast<const DDLPlan*>(&plan)) {
         switch (ddl_plan->tag) {
             case T_CreateTable: {
