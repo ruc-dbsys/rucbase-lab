@@ -121,12 +121,7 @@ struct std::hash<LockDataId> {
 };
 
 /* 事务回滚原因 */
-enum class AbortReason {
-    LOCK_ON_SHRINKING = 0,
-    UPGRADE_CONFLICT,
-    DEADLOCK_PREVENTION,
-    LOCK_ON_SHIRINKING = LOCK_ON_SHRINKING  ///< 兼容已有实验代码中的旧拼写。
-};
+enum class AbortReason { LOCK_ON_SHRINKING = 0, UPGRADE_CONFLICT, DEADLOCK_PREVENTION };
 
 /* 事务回滚异常，在rmdb.cpp中进行处理 */
 class TransactionAbortException : public std::exception {
